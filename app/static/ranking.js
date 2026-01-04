@@ -6,6 +6,18 @@ const categoryFilter = document.getElementById("categoryFilter");
 const clearRankingFiltersBtn = document.getElementById("clearRankingFilters");
 const refreshRankingBtn = document.getElementById("refreshRanking");
 
+const componentLabels = {
+  usd_salary: "💰 USD / MXN alto",
+  currency_match: "💵 Moneda alineada",
+  remoto: "🏠 Remoto / Híbrido",
+  zona_polanco: "📍 Polanco/Lomas",
+  pain_points: "🎯 Pain points",
+  tech_skills: "💻 Tech / Data",
+  seniority_fit: "🧭 Seniority fit",
+  red_flags: "⚠️ Red flags",
+  freshness: "🕒 Frescura",
+};
+
 // Dashboard counters
 const priorityCountEl = document.getElementById("priorityCount");
 const highCountEl = document.getElementById("highCount");
@@ -84,6 +96,7 @@ const renderRankedJobs = (jobs) => {
     const maxAmount = job.max_amount || "";
     const currency = job.currency || "";
     const interval = job.interval || "";
+    const components = job.score_components || {};
     
     let salary = "No especificado";
     if (minAmount || maxAmount) {
@@ -96,6 +109,14 @@ const renderRankedJobs = (jobs) => {
       if (interval) parts.push(`/ ${interval}`);
       salary = parts.join(" ");
     }
+
+    const breakdown = Object.entries(componentLabels)
+      .map(([key, label]) => {
+        const value = components[key] ?? 0;
+        const tone = value < 0 ? "negative" : value > 0 ? "positive" : "neutral";
+        return `<div class="component-row ${tone}"><span>${label}</span><span>${value}</span></div>`;
+      })
+      .join("");
     
     return `
       <article class="ranked-item ${priorityClass}">
@@ -146,6 +167,10 @@ const renderRankedJobs = (jobs) => {
             </div>
           ` : ""}
         </div>
+        <details class="score-breakdown">
+          <summary>Ver ponderación</summary>
+          <div class="components-grid">${breakdown}</div>
+        </details>
         
         <div class="ranked-footer">
           <div class="meta-tags">

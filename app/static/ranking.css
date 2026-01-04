@@ -215,6 +215,52 @@
   text-decoration: underline;
 }
 
+.score-breakdown {
+  margin: 8px 0 14px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.score-breakdown summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.score-breakdown[open] {
+  border-color: var(--accent);
+}
+
+.components-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.component-row {
+  display: flex;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+}
+
+.component-row.positive {
+  color: #34c759;
+}
+
+.component-row.negative {
+  color: #ff3b30;
+}
+
+.component-row.neutral {
+  color: var(--muted);
+}
+
 /* Dashboard stats con colores */
 .stat-card.priority {
   border-left: 4px solid #ff3b30;
