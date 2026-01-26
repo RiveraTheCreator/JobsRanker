@@ -1,0 +1,10 @@
+services:
+  scraper:
+    build: .
+    container_name: jobspy-scraper
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./output:/app/output
+    environment:
+      - PYTHONUNBUFFERED=1

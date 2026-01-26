@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ranking Estratégico | Jobspy Scraper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/ranking.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Análisis Estratégico</p>
+        <h1>🏆 Ranking de Oportunidades</h1>
+        <p class="lede">Trabajos ordenados por alineación estratégica con tus objetivos de cash flow, networking y automatización.</p>
+        <div class="actions">
+          <a href="/" class="pill ghost">← Volver al Home</a>
+          <button id="refreshRanking" class="pill primary">🔄 Actualizar Ranking</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard de Ranking -->
+    <section class="dashboard">
+      <div class="stat-card priority">
+        <div class="stat-value" id="priorityCount">0</div>
+        <div class="stat-label">🔥 Prioridad Máxima</div>
+      </div>
+      <div class="stat-card high">
+        <div class="stat-value" id="highCount">0</div>
+        <div class="stat-label">⭐ Alta Prioridad</div>
+      </div>
+      <div class="stat-card medium">
+        <div class="stat-value" id="mediumCount">0</div>
+        <div class="stat-label">✅ Considerar</div>
+      </div>
+      <div class="stat-card low">
+        <div class="stat-value" id="lowCount">0</div>
+        <div class="stat-label">⚪ Neutral / Evitar</div>
+      </div>
+    </section>
+
+    <!-- Filtros de Ranking -->
+    <section class="filters">
+      <div class="filter-group">
+        <label for="strategyFilter">🎯 Nivel Estratégico</label>
+        <select id="strategyFilter">
+          <option value="">Todos los niveles</option>
+          <option value="🔥 PRIORIDAD MÁXIMA">🔥 Prioridad Máxima</option>
+          <option value="⭐ ALTA PRIORIDAD">⭐ Alta Prioridad</option>
+          <option value="✅ CONSIDERAR">✅ Considerar</option>
+          <option value="⚪ NEUTRAL">⚪ Neutral</option>
+          <option value="❌ EVITAR">❌ Evitar</option>
+        </select>
+      </div>
+      
+      <div class="filter-group">
+        <label for="minScore">📊 Score Mínimo</label>
+        <input id="minScore" type="number" placeholder="Ej: 40" min="-50" max="100" />
+      </div>
+
+      <div class="filter-group">
+        <label for="categoryFilter">🏷️ Categoría</label>
+        <select id="categoryFilter">
+          <option value="">Todas las categorías</option>
+          <option value="Salario en USD">💰 Salario en USD</option>
+          <option value="Zona Premium">📍 Zona Premium Polanco</option>
+          <option value="Automatización">🎯 Oportunidad de Automatización</option>
+          <option value="Bajo Estrés">😌 Bajo Estrés</option>
+          <option value="Habilidades Técnicas">💻 Habilidades Técnicas</option>
+          <option value="Remoto">🏠 Remoto</option>
+        </select>
+      </div>
+
+      <button id="clearRankingFilters" class="pill ghost-small">✖ Limpiar Filtros</button>
+    </section>
+
+    <!-- Lista Rankeada -->
+    <main>
+      <section id="rankedList" class="ranked-list"></section>
+      <div id="empty" class="empty hidden">
+        <p>No hay trabajos rankeados disponibles. Ejecuta una búsqueda primero.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/ranking.js"></script>
+</body>
+</html>

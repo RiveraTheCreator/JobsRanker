@@ -1,0 +1,30 @@
+# Python cache and virtualenvs
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv
+
+# VS Code settings
+.vscode/
+
+# Byte-compiled / optimized / DLL files
+*.so
+*.dll
+
+# Logs and temp files
+*.log
+*.tmp
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local development
+.env.local
+
+# Exclude generated outputs
+output/

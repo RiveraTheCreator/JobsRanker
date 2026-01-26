@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jobspy Scraper Local</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Scraper local con Jobspy</p>
+        <h1>Encuentra trabajos sin salir de tu máquina</h1>
+        <p class="lede">Explora resultados en vivo con filtros inteligentes y búsqueda instantánea.</p>
+        <div class="actions">
+          <button id="runBtn" class="pill primary">🔍 Buscar ahora</button>
+          <button id="reloadBtn" class="pill ghost">🔄 Recargar</button>
+          <a href="/ranking" class="pill accent">🏆 Ver Ranking Estratégico</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard -->
+    <section class="dashboard">
+      <div class="stat-card">
+        <div class="stat-value" id="totalJobs">0</div>
+        <div class="stat-label">Trabajos Encontrados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="profileCount">0</div>
+        <div class="stat-label">Perfiles de Búsqueda</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="lastUpdate">—</div>
+        <div class="stat-label">Última Actualización</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="visibleJobs">0</div>
+        <div class="stat-label">Resultados Visibles</div>
+      </div>
+    </section>
+
+    <!-- Filtros -->
+    <section class="filters">
+      <div class="filter-group">
+        <label for="searchInput">🔎 Buscar</label>
+        <input id="searchInput" type="search" placeholder="Título, empresa, ubicación..." />
+      </div>
+      
+      <div class="filter-group">
+        <label for="profileFilter">📋 Perfil de Búsqueda</label>
+        <select id="profileFilter">
+          <option value="">Todos los perfiles</option>
+        </select>
+      </div>
+      
+      <div class="filter-group">
+        <label for="jobTypeFilter">💼 Tipo de Trabajo</label>
+        <select id="jobTypeFilter">
+          <option value="">Todos los tipos</option>
+          <option value="fulltime">Tiempo Completo</option>
+          <option value="parttime">Medio Tiempo</option>
+          <option value="contract">Contrato</option>
+          <option value="internship">Prácticas</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="siteFilter">🌐 Sitio</label>
+        <select id="siteFilter">
+          <option value="">Todos los sitios</option>
+        </select>
+      </div>
+
+      <button id="clearFilters" class="pill ghost-small">✖ Limpiar Filtros</button>
+    </section>
+
+    <main>
+      <section id="cards" class="cards"></section>
+      <div id="empty" class="empty hidden">
+        <p>Sin datos por ahora. Ejecuta una búsqueda para empezar.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
